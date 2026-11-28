@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvartalstall · åpner før nyttår</title>
+<meta name="description" content="Tallene fra kvartalsrapportene til selskapene på Oslo Børs, i én tabell, som Excel og CSV, og som API. Åpner før nyttår.">
+<meta property="og:site_name" content="Kvartalstall">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://kvartalstall.no/">
+<meta property="og:title" content="Kvartalstall åpner før nyttår">
+<meta property="og:description" content="Tallene fra kvartalsrapportene til selskapene på Oslo Børs, i én tabell, som Excel og CSV, og som API.">
+<meta property="og:image" content="https://kvartalstall.no/kort.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="merke.svg" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(skrift/ibm-plex-sans.woff2) format("woff2"); }
+:root {
+  --grunn: #F4F6F8; --flate: #FFFFFF; --tekst: #151A21; --dus: #5B6573; --linje: #E1E5EA;
+  --aksent: #0E5A6E; --aksent2: #0A4657; --aksent-lys: #E0EEF1; --aksent-linje: #9CC3CE; --fokus: #4FA3B9;
+  --skygge: 0 10px 28px rgba(21, 26, 33, .10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grunn); color: var(--tekst); font-family: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--aksent); }
+:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.ramme { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topp { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; }
+.navn { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.navn svg { width: 26px; height: 26px; fill: var(--aksent); }
+.navn small { font-weight: 400; color: var(--dus); font-size: 14px; margin-left: 2px; }
+.topp a { font-size: 15px; text-decoration: none; padding: 8px 0; }
+.topp a:hover { text-decoration: underline; }
+
+.helt { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.merkelapp { display: inline-flex; align-items: center; gap: 8px; background: var(--aksent-lys); color: var(--aksent2); border: 1px solid var(--aksent-linje);
+  border-radius: 999px; padding: 5px 14px 5px 12px; font-size: 14px; font-weight: 600; }
+.merkelapp::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--aksent); }
+h1 { text-wrap: balance; font-size: 50px; line-height: 1.08; font-weight: 600; letter-spacing: -.025em; margin: 22px 0 18px; }
+.ingress { font-size: 19px; color: var(--dus); margin: 0 0 32px; max-width: 34em; }
+.knapp { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 6px; background: var(--aksent); color: #fff;
+  text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(14, 90, 110, .25); }
+.knapp:hover { background: var(--aksent2); }
+.knapp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* merket som rutenett: én rute av mange er den markerte, som i logoen */
+.ruter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 360px; justify-self: end; width: 100%; }
+.ruter span { aspect-ratio: 1; border-radius: 19%; background: var(--aksent); opacity: .09; }
+.ruter span:nth-child(3n+2) { opacity: .16; }
+.ruter span:nth-child(5n+1) { opacity: .05; }
+.ruter .valgt { opacity: 1 !important; box-shadow: var(--skygge); }
+
+.tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 64px; }
+.kort { background: var(--flate); border: 1px solid var(--linje); border-radius: 10px; padding: 22px 22px 20px; }
+.kort b { display: block; font-size: 16px; margin-bottom: 6px; }
+.kort p { margin: 0; color: var(--dus); font-size: 15px; }
+.kort i { display: block; width: 34px; height: 34px; border-radius: 8px; background: var(--aksent-lys); margin-bottom: 14px; position: relative; }
+.kort i svg { position: absolute; inset: 7px; width: 20px; height: 20px; fill: none; stroke: var(--aksent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.bunn { border-top: 1px solid var(--linje); width: calc(100% - 48px); max-width: 1032px; padding-left: 0; padding-right: 0; color: var(--dus); font-size: 14px; padding-top: 18px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .helt { grid-template-columns: 1fr; gap: 0; padding-top: 48px; padding-bottom: 48px; }
+  .ruter { display: none; }
+  .tre { grid-template-columns: 1fr; padding-bottom: 48px; }
+}
+@media (max-width: 480px) {
+  .ramme { padding: 0 16px; }
+  .bunn { width: calc(100% - 32px); padding-left: 0; padding-right: 0; }
+  .navn small { display: none; }
+  h1 { font-size: 36px; }
+  .ingress { font-size: 17px; }
+  .knapp { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<header class="ramme topp">
+  <span class="navn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="17.5" y="3" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="3" y="17.5" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="17.5" y="17.5" width="11.5" height="11.5" rx="2.2"/></svg>Kvartalstall<small>fra Oslo Børs</small></span>
+  <a href="https://www.instagram.com/kvartalstall/">Instagram</a>
+</header>
+
+<main class="ramme">
+  <section class="helt">
+    <div>
+      <span class="merkelapp">Åpner før nyttår</span>
+      <h1>Tallene fra kvartalsrapportene på Oslo Børs</h1>
+      <p class="ingress">Velg selskapene og tallene du vil se, les dem side om side i én tabell, og ta dem med deg som Excel, CSV eller API.</p>
+      <a class="knapp" href="https://www.instagram.com/kvartalstall/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Følg @kvartalstall</a>
+    </div>
+    <div class="ruter" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span class="valgt"></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </section>
+
+  <section class="tre" aria-label="Det du får">
+    <div class="kort"><i><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 8h15M8 8v8.5"/></svg></i><b>Én tabell</b><p>Selskapene i radene, tallene du velger i kolonnene, for kvartalet, året eller de siste tolv månedene.</p></div>
+    <div class="kort"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M3.5 16.5h13"/></svg></i><b>Excel og CSV</b><p>Last ned tabellen akkurat slik du ser den, klar til egne beregninger.</p></div>
+    <div class="kort"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></i><b>API</b><p>Hent de samme tallene rett inn i regneark og egne programmer.</p></div>
+  </section>
+</main>
+
+<footer class="ramme bunn">
+  <span>Kvartalstall fra Oslo Børs</span>
+  <span>© 2026</span>
+</footer>
+</body>
+</html>
