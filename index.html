@@ -36,6 +36,7 @@ a { color: var(--aksent); }
 .navn { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .navn svg { width: 26px; height: 26px; fill: var(--aksent); }
 .navn small { font-weight: 400; color: var(--dus); font-size: 14px; margin-left: 2px; }
+.topp nav { display: flex; gap: 22px; }
 .topp a { font-size: 15px; text-decoration: none; padding: 8px 0; }
 .topp a:hover { text-decoration: underline; }
 
@@ -47,6 +48,7 @@ h1 { text-wrap: balance; font-size: 50px; line-height: 1.08; font-weight: 600; l
 .ingress { font-size: 19px; color: var(--dus); margin: 0 0 32px; max-width: 34em; }
 .knapp { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 6px; background: var(--aksent); color: #fff;
   text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(14, 90, 110, .25); }
+.ogsa { margin: 14px 0 0; font-size: 15px; color: var(--dus); }
 .knapp:hover { background: var(--aksent2); }
 .knapp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
@@ -78,13 +80,14 @@ h1 { text-wrap: balance; font-size: 50px; line-height: 1.08; font-weight: 600; l
   h1 { font-size: 36px; }
   .ingress { font-size: 17px; }
   .knapp { width: 100%; justify-content: center; }
+  .ogsa { text-align: center; }
 }
 </style>
 </head>
 <body>
 <header class="ramme topp">
   <span class="navn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="17.5" y="3" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="3" y="17.5" width="11.5" height="11.5" rx="2.2" opacity=".3"/><rect x="17.5" y="17.5" width="11.5" height="11.5" rx="2.2"/></svg>Kvartalstall<small>fra Oslo Børs</small></span>
-  <a href="https://www.instagram.com/kvartalstall/">Instagram</a>
+  <nav><a href="https://www.instagram.com/kvartalstall/">Instagram</a><a href="https://www.facebook.com/1463617400164011">Facebook</a></nav>
 </header>
 
 <main class="ramme">
@@ -94,6 +97,7 @@ h1 { text-wrap: balance; font-size: 50px; line-height: 1.08; font-weight: 600; l
       <h1>Tallene fra kvartalsrapportene på Oslo Børs</h1>
       <p class="ingress">Velg selskapene og tallene du vil se, les dem side om side i én tabell, og ta dem med deg som Excel, CSV eller API.</p>
       <a class="knapp" href="https://www.instagram.com/kvartalstall/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Følg @kvartalstall</a>
+      <p class="ogsa">eller følg oss på <a href="https://www.facebook.com/1463617400164011">Facebook</a></p>
     </div>
     <div class="ruter" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
